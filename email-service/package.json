@@ -1,0 +1,12 @@
+{
+  "name": "hms-email-service",
+  "version": "1.0.0",
+  "description": "Serverless email notification service for SmartCare HMS",
+  "devDependencies": {
+    "serverless": "^3.38.0",
+    "serverless-offline": "^13.3.0"
+  },
+  "scripts": {
+    "start": "serverless offline"
+  }
+}

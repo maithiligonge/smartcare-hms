@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}SmartCare HMS{% endblock %}</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 10px;
+    }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* NAV */
+    nav { background: var(--primary); color: #fff; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 60px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+    nav .brand { font-size: 1.2rem; font-weight: 700; color: #fff; letter-spacing: .5px; }
+    nav .brand span { color: #bfdbfe; }
+    nav .nav-links { display: flex; gap: 1rem; align-items: center; }
+    nav .nav-links a { color: #bfdbfe; font-size: .9rem; font-weight: 500; }
+    nav .nav-links a:hover { color: #fff; text-decoration: none; }
+    nav .badge { background: #1e40af; color: #93c5fd; font-size: .75rem; padding: 2px 8px; border-radius: 20px; }
+
+    /* LAYOUT */
+    .container { max-width: 1000px; margin: 2rem auto; padding: 0 1.5rem; }
+    .page-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--text); }
+
+    /* CARD */
+    .card { background: var(--card); border-radius: var(--radius); border: 1px solid var(--border); padding: 1.5rem; margin-bottom: 1.25rem; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+    .card-title { font-size: 1.05rem; font-weight: 600; margin-bottom: .75rem; color: var(--text); }
+
+    /* BUTTONS */
+    .btn { display: inline-block; padding: .5rem 1.1rem; border-radius: 7px; font-size: .875rem; font-weight: 600; cursor: pointer; border: none; transition: background .15s; text-align: center; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); text-decoration: none; color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #b91c1c; text-decoration: none; color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; text-decoration: none; color: #fff; }
+    .btn-outline { background: transparent; border: 1.5px solid var(--primary); color: var(--primary); }
+    .btn-outline:hover { background: var(--primary); color: #fff; text-decoration: none; }
+    .btn-sm { padding: .3rem .75rem; font-size: .8rem; }
+
+    /* FORMS */
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: .875rem; font-weight: 600; margin-bottom: .35rem; color: var(--text); }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: .55rem .75rem; border: 1.5px solid var(--border);
+      border-radius: 7px; font-size: .9rem; color: var(--text);
+      transition: border-color .15s; background: #fff;
+    }
+    .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--primary); }
+    .form-errors { color: var(--danger); font-size: .8rem; margin-top: .25rem; }
+
+    /* ALERTS */
+    .messages { list-style: none; margin-bottom: 1.25rem; }
+    .messages li { padding: .65rem 1rem; border-radius: 7px; font-size: .875rem; margin-bottom: .5rem; }
+    .messages .success { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+    .messages .error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .messages .info { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+
+    /* TABLES */
+    table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+    th { background: #f8fafc; padding: .6rem .9rem; text-align: left; font-weight: 600; color: var(--muted); border-bottom: 2px solid var(--border); }
+    td { padding: .65rem .9rem; border-bottom: 1px solid var(--border); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8fafc; }
+
+    /* BADGES */
+    .tag { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: .75rem; font-weight: 600; }
+    .tag-green { background: #dcfce7; color: #166534; }
+    .tag-red { background: #fee2e2; color: #991b1b; }
+    .tag-blue { background: #dbeafe; color: #1e40af; }
+    .tag-gray { background: #f1f5f9; color: var(--muted); }
+
+    /* GRID */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    @media(max-width:640px){ .grid-2 { grid-template-columns: 1fr; } }
+
+    /* EMPTY STATE */
+    .empty { text-align: center; padding: 3rem 1rem; color: var(--muted); }
+    .empty .empty-icon { font-size: 3rem; margin-bottom: .75rem; }
+    .empty p { font-size: .95rem; }
+  </style>
+</head>
+<body>
+
+{% if user.is_authenticated %}
+<nav>
+  <span class="brand">Smart<span>Care</span> HMS</span>
+  <div class="nav-links">
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    {% if user.is_patient %}
+      <a href="{% url 'doctor_list' %}">Book Appointment</a>
+    {% else %}
+      <a href="{% url 'create_slot' %}">Add Slot</a>
+    {% endif %}
+    {% if not user.google_access_token %}
+      <a href="{% url 'google_auth' %}">Connect Google Cal</a>
+    {% else %}
+      <span style="color:#86efac;font-size:.8rem;">● Google Cal</span>
+    {% endif %}
+    <span class="badge">{{ user.role|title }}</span>
+    <a href="{% url 'logout' %}" style="color:#fca5a5;">Logout</a>
+  </div>
+</nav>
+{% endif %}
+
+<div class="container">
+  {% if messages %}
+  <ul class="messages">
+    {% for message in messages %}
+    <li class="{{ message.tags }}">{{ message }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

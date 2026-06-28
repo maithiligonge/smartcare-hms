@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Add Availability Slot{% endblock %}
+{% block content %}
+<div style="max-width:480px;margin:0 auto;">
+  <h1 class="page-title">Add Availability Slot</h1>
+  <div class="card">
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-group">
+        <label>Date</label>
+        {{ form.date }}
+        {% if form.date.errors %}<div class="form-errors">{{ form.date.errors }}</div>{% endif %}
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Start Time</label>
+          {{ form.start_time }}
+          {% if form.start_time.errors %}<div class="form-errors">{{ form.start_time.errors }}</div>{% endif %}
+        </div>
+        <div class="form-group">
+          <label>End Time</label>
+          {{ form.end_time }}
+          {% if form.end_time.errors %}<div class="form-errors">{{ form.end_time.errors }}</div>{% endif %}
+        </div>
+      </div>
+      {% if form.non_field_errors %}
+        <div class="form-errors" style="margin-bottom:.75rem;">{{ form.non_field_errors }}</div>
+      {% endif %}
+      <div style="display:flex;gap:.75rem;margin-top:.5rem;">
+        <button type="submit" class="btn btn-primary">Save Slot</button>
+        <a href="{% url 'dashboard' %}" class="btn btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

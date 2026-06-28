@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Confirm Booking{% endblock %}
+{% block content %}
+<div style="max-width:500px;margin:2rem auto;">
+  <h1 class="page-title">Confirm Booking</h1>
+  <div class="card">
+    <table style="margin-bottom:1.5rem;">
+      <tr>
+        <td style="color:var(--muted);width:140px;padding:.4rem .9rem;">Doctor</td>
+        <td style="padding:.4rem .9rem;"><strong>Dr. {{ slot.doctor.get_full_name }}</strong></td>
+      </tr>
+      <tr>
+        <td style="color:var(--muted);padding:.4rem .9rem;">Date</td>
+        <td style="padding:.4rem .9rem;">{{ slot.date }}</td>
+      </tr>
+      <tr>
+        <td style="color:var(--muted);padding:.4rem .9rem;">Time</td>
+        <td style="padding:.4rem .9rem;">{{ slot.start_time|time:"H:i" }} – {{ slot.end_time|time:"H:i" }}</td>
+      </tr>
+    </table>
+    <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:7px;padding:.75rem 1rem;margin-bottom:1.25rem;font-size:.875rem;color:#166534;">
+      ✓ A confirmation email will be sent and the appointment will be added to Google Calendar (if connected).
+    </div>
+    <form method="post">
+      {% csrf_token %}
+      <div style="display:flex;gap:.75rem;">
+        <button type="submit" class="btn btn-success">Confirm Booking</button>
+        <a href="{% url 'doctor_slots' slot.doctor.id %}" class="btn btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

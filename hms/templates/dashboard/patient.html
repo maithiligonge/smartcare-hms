@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Patient Dashboard – SmartCare HMS{% endblock %}
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+  <h1 class="page-title" style="margin:0;">Welcome, {{ user.first_name }}</h1>
+  <a href="{% url 'doctor_list' %}" class="btn btn-primary">+ Book Appointment</a>
+</div>
+
+{% if not user.google_access_token %}
+<div class="card" style="border-color:#bfdbfe;background:#eff6ff;">
+  <div style="display:flex;align-items:center;gap:1rem;">
+    <span style="font-size:1.5rem;">📅</span>
+    <div>
+      <strong>Connect Google Calendar</strong>
+      <p style="font-size:.875rem;color:var(--muted);margin-top:.2rem;">Get your confirmed appointments added to Google Calendar automatically.</p>
+    </div>
+    <a href="{% url 'google_auth' %}" class="btn btn-outline" style="margin-left:auto;">Connect</a>
+  </div>
+</div>
+{% endif %}
+
+<div class="card">
+  <div class="card-title">My Appointments</div>
+  {% if bookings %}
+  <table>
+    <thead>
+      <tr>
+        <th>Doctor</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Booked At</th>
+        <th>Calendar</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for booking in bookings %}
+      <tr>
+        <td><strong>Dr. {{ booking.slot.doctor.get_full_name }}</strong></td>
+        <td>{{ booking.slot.date }}</td>
+        <td>{{ booking.slot.start_time|time:"H:i" }} – {{ booking.slot.end_time|time:"H:i" }}</td>
+        <td style="color:var(--muted);font-size:.8rem;">{{ booking.booked_at|date:"d M Y, H:i" }}</td>
+        <td>
+          {% if booking.patient_calendar_event_id %}
+            <span class="tag tag-green">✓ Added</span>
+          {% else %}
+            <span class="tag tag-gray">—</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty">
+    <div class="empty-icon">🏥</div>
+    <p>No appointments yet. <a href="{% url 'doctor_list' %}">Book one now</a>.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
